@@ -38,4 +38,11 @@ La escala de calificaciones es la habitual: Suspenso (menos de 5), Aprobado (de 
 
 ## Tests
 
-En `tests/notas.test.js` hay tres tests de ejemplo escritos para Jest. El proyecto no incluye Jest ni su configuración: forma parte del trabajo.
+Instala las dependencias y ejecuta la suite de Jest:
+
+```
+npm ci
+npm test
+```
+
+Los tests cubren las funciones de cálculo y las rutas HTTP, incluidos los casos de error. El comando genera un informe de cobertura y un informe JUnit en `reports/junit.xml`.
