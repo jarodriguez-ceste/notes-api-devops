@@ -1,14 +1,8 @@
 pipeline {
     agent any
 
-    tools {
-        // Configurar en Manage Jenkins > Tools (plugin NodeJS)
-        nodejs 'node24'
-    }
-
     environment {
-        // CAMBIA 'tu-usuario' por tu usuario de DockerHub
-        IMAGE_NAME  = 'tu-usuario/api-notas'
+        IMAGE_NAME  = 'jarodriguezceste/api-notas'
         IMAGE_TAG   = "${env.BUILD_NUMBER}"
         DOCKER_CRED = 'dockerhub-credentials'   // Usuario + token de DockerHub
     }
@@ -29,13 +23,19 @@ pipeline {
 
         stage('Install') {
             steps {
-                sh 'npm ci'
+                nodejs(nodeJSInstallationName: 'node24') {
+                    sh 'node --version'
+                    sh 'npm --version'
+                    sh 'npm ci'
+                }
             }
         }
 
         stage('Test') {
             steps {
-                sh 'npm test'
+                nodejs(nodeJSInstallationName: 'node24') {
+                    sh 'npm test'
+                }
             }
             post {
                 always {
