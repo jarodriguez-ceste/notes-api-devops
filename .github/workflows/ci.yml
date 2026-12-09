@@ -7,8 +7,7 @@ on:
     branches: [main]
 
 env:
-  # CAMBIA 'tu-usuario' por tu usuario de DockerHub
-  IMAGE_NAME: tu-usuario/api-notas
+  IMAGE_NAME: jarodriguezceste/api-notas
 
 jobs:
   test:
